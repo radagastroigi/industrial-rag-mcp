@@ -1,3 +1,5 @@
+from fastapi.responses import HTMLResponse
+from ui import UI_HTML
 import json
 from typing import Any
 from fastapi import FastAPI
@@ -39,9 +41,15 @@ class JsonRpcRequest(BaseModel):
     method: str
     params: dict[str, Any] | None = None
 
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return UI_HTML
+
 @app.get("/health")
 def heatlh():
     return {"status": "ok", "protocol": "mcp-stateless-http", "spec": "2026-07-28"}
+
+
 
 @app.post("/mcp")
 def mcp_endpoint(req: JsonRpcRequest):
